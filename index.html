@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Programación de Computadores III · ADO.NET + DAO + Repository + 3 Capas · UPC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<!-- ═══ NAV ═══════════════════════════════════════════════════════ -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#">
+      <img src="img/logosistemas2024.png" alt="Logo UPC" class="nav-logo-img"
+           onerror="this.replaceWith(document.getElementById('nav-logo-svg').content.cloneNode(true))"/>
+      <template id="nav-logo-svg">
+        <svg width="28" height="28" viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg">
+          <rect width="28" height="28" rx="6" fill="#1F4E79"/>
+          <text x="14" y="20" font-family="Syne,sans-serif" font-weight="800" font-size="13"
+                fill="#5b8dee" text-anchor="middle">UPC</text>
+        </svg>
+      </template>
+      <span>Prog<span class="dot">.</span> Computadores III</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#teoria">Teoría</a></li>
+      <li><a href="#arquitectura">Arquitectura</a></li>
+      <li><a href="#diagramas">Diagramas</a></li>
+      <li><a href="#paso-a-paso">Paso a Paso</a></li>
+      <!-- <li><a href="#codigo">Código</a></li> -->
+      <li><a href="#appconfig">App.config</a></li>
+      <li><a href="#wpf">WPF</a></li>
+      <li><a href="#errores">Errores</a></li>
+      <li>
+        <a href="https://github.com/john-patino/SistemaProductos" target="_blank" class="nav-repo-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          Repositorio
+        </a>
+      </li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Menú">&#9776;</button>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══════════════════════════════════════════════════════ -->
+<header class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    
+    <p class="hero-eyebrow">C# · .NET Framework 4.8 · SQL Server · Visual Studio 2022</p>
+    <h1 class="hero-title">ADO.NET <span class="hero-accent">+</span> DAO <span class="hero-accent">+</span> Repository<br/><span class="hero-sub-title">Programación de Computadores III</span></h1>
+    <p class="hero-desc">Guía completa: teoría, diagramas de clases, paso a paso y código listo para copiar. Windows Forms <strong>y</strong> WPF.</p>
+    <div class="hero-actions">
+      <a href="#teoria" class="btn btn--primary">Comenzar ↓</a>
+      <a href="#paso-a-paso" class="btn btn--outline">Paso a Paso</a>
+      <a href="https://github.com/john-patino/SistemaProductos" target="_blank" class="btn btn--ghost">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        Ver Solución
+      </a>
+    </div>
+  </div>
+  <div class="hero-code-pane" aria-hidden="true">
+    <div class="cw"><div class="cw-bar"><span></span><span></span><span></span></div>
+<pre><code><span class="kw">public class</span> <span class="cn">ProductoDAO</span> : <span class="cn">IProductoDAO</span>
+{
+  <span class="kw">private readonly</span> <span class="cn">Conexion</span> _cx;
+
+  <span class="kw">public</span> <span class="cn">List</span>&lt;<span class="cn">Producto</span>&gt; ObtenerTodos()
+  {
+    <span class="kw">var</span> lista = <span class="kw">new</span> <span class="cn">List</span>&lt;<span class="cn">Producto</span>&gt;();
+    <span class="kw">using</span> (<span class="kw">var</span> con = _cx.ObtenerConexion())
+    {
+      <span class="kw">var</span> cmd = <span class="kw">new</span> <span class="cn">SqlCommand</span>(sql, con);
+      con.Open();
+      <span class="kw">using</span> (<span class="kw">var</span> r = cmd.ExecuteReader())
+        <span class="kw">while</span> (r.Read())
+          lista.Add(Mapear(r));
+    }
+    <span class="kw">return</span> lista;
+  }
+}</code></pre></div>
+  </div>
+</header>
+
+<main>
+
+<!-- ═══ 01 TEORÍA ══════════════════════════════════════════════════ -->
+<section id="teoria" class="section">
+  <div class="container">
+    <div class="sec-label">01 — Fundamentos</div>
+    <h2 class="sec-title">Teoría: ¿Qué es cada cosa?</h2>
+    <p class="sec-lead">Antes de escribir código, entiende el propósito de cada tecnología y patrón.</p>
+
+    <div class="theory-grid">
+      <div class="theory-card">
+        <div class="tc-header tc-adonet">ADO.NET</div>
+        <div class="tc-body">
+          <p>Es la tecnología nativa de .NET para acceder a bases de datos relacionales. No es un ORM: tú escribes el SQL, tú controlas todo.</p>
+          <table class="mini-table">
+            <tr><th>Clase</th><th>Para qué sirve</th></tr>
+            <tr><td>SqlConnection</td><td>Abrir/cerrar la conexión</td></tr>
+            <tr><td>SqlCommand</td><td>Ejecutar SELECT, INSERT, UPDATE, DELETE</td></tr>
+            <tr><td>SqlDataReader</td><td>Leer filas una a una</td></tr>
+            <tr><td>SqlParameter</td><td>Parámetros seguros (evita SQL Injection)</td></tr>
+            <tr><td>SqlException</td><td>Error específico de SQL Server</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="theory-card">
+        <div class="tc-header tc-dao">Patrón DAO</div>
+        <div class="tc-body">
+          <p><strong>Data Access Object</strong> — encapsula todo el acceso a la base de datos en una sola clase por entidad. El resto de la aplicación no sabe si usas SQL Server, MySQL o un archivo de texto.</p>
+          <ul class="tc-list">
+            <li>Define una <strong>interfaz</strong> con los métodos CRUD</li>
+            <li>La <strong>implementación</strong> usa ADO.NET</li>
+            <li>Si cambias la BD, solo cambias el DAO</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="theory-card">
+        <div class="tc-header tc-repo">Patrón Repository</div>
+        <div class="tc-body">
+          <p>Actúa como una <strong>colección en memoria</strong> desde el punto de vista de la lógica de negocio. La lógica no sabe de SQL; habla con el Repository como si fuera una lista.</p>
+          <ul class="tc-list">
+            <li>Se ubica entre Lógica y DAO</li>
+            <li>Recibe el DAO por <strong>inyección de dependencias</strong></li>
+            <li>Facilita el testing (puedes inyectar un DAO falso)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="theory-card">
+        <div class="tc-header tc-layers">Arquitectura 3 Capas</div>
+        <div class="tc-body">
+          <p>Divide la aplicación en tres responsabilidades claras. Cada capa solo conoce a la inmediatamente inferior.</p>
+          <ul class="tc-list">
+            <li><strong>Presentación</strong> — UI (WinForms o WPF)</li>
+            <li><strong>Lógica</strong> — Validaciones y reglas de negocio</li>
+            <li><strong>Datos</strong> — DAO + Repository + ADO.NET</li>
+            <li><strong>Entidades</strong> — Clases planas (POCO), sin lógica</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <strong>Regla de oro:</strong> ninguna capa salta niveles. El formulario nunca toca SqlConnection. La capa de datos nunca valida datos de negocio.
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 02 ARQUITECTURA ════════════════════════════════════════════ -->
+<section id="arquitectura" class="section section--dark">
+  <div class="container">
+    <div class="sec-label">02 — Estructura</div>
+    <h2 class="sec-title">Arquitectura de 3 Capas</h2>
+    <p class="sec-lead">Cinco proyectos, responsabilidades separadas, bajo acoplamiento.</p>
+
+    <div class="arch-wrap">
+      <div class="arch-layer arch--pres">
+        <div class="arch-badge">Presentación</div>
+        <div class="arch-proj">GUI-WPF &nbsp;·&nbsp; SistemaProductos.Presentacion</div>
+        <div class="arch-detail">Formularios · Botones · DataGrid · Code-behind mínimo</div>
+        <div class="arch-files">MainWindow.xaml &nbsp;·&nbsp; MainWindow.xaml.cs &nbsp;·&nbsp; FrmProductos.cs</div>
+      </div>
+      <div class="arch-arrow-v">↓ <span>llama a</span></div>
+      <div class="arch-layer arch--logic">
+        <div class="arch-badge">Lógica</div>
+        <div class="arch-proj">SistemaProductos.Logica</div>
+        <div class="arch-detail">Validaciones · Reglas de negocio · ProductoService</div>
+        <div class="arch-files">ProductoService.cs</div>
+      </div>
+      <div class="arch-arrow-v">↓ <span>llama a</span></div>
+      <div class="arch-layer arch--data">
+        <div class="arch-badge">Datos</div>
+        <div class="arch-proj">SistemaProductos.Datos</div>
+        <div class="arch-detail">DAO · Repository · Conexion · ADO.NET</div>
+        <div class="arch-files">IProductoDAO.cs &nbsp;·&nbsp; ProductoDAO.cs &nbsp;·&nbsp; IProductoRepository.cs &nbsp;·&nbsp; ProductoRepository.cs &nbsp;·&nbsp; Conexion.cs</div>
+      </div>
+      <div class="arch-arrow-v">↓ <span>lee/escribe en</span></div>
+      <div class="arch-layer arch--db">
+        <div class="arch-badge">SQL Server</div>
+        <div class="arch-proj">TiendaDB</div>
+        <div class="arch-detail">Tabla Productos · Stored Procedures (opcional)</div>
+        <div class="arch-files">dbo.Productos</div>
+      </div>
+    </div>
+
+    <div class="arch-entidades">
+      <div class="arch-layer arch--ent">
+        <div class="arch-badge">Entidades (transversal)</div>
+        <div class="arch-proj">SistemaProductos.Entidades</div>
+        <div class="arch-detail">Clases POCO — la usan todas las capas</div>
+        <div class="arch-files">Producto.cs</div>
+      </div>
+    </div>
+
+    <div class="refs-table-wrap">
+      <h3 class="sub-title">Referencias entre proyectos</h3>
+      <table class="refs-table">
+        <thead><tr><th>Proyecto</th><th>Debe referenciar a</th><th>Cómo</th></tr></thead>
+        <tbody>
+          <tr><td>SistemaProductos.Datos</td><td>SistemaProductos.Entidades</td><td>Clic derecho → Referencias → Proyectos</td></tr>
+          <tr><td>SistemaProductos.Logica</td><td>Entidades + Datos</td><td>Clic derecho → Referencias → Proyectos</td></tr>
+          <tr><td>GUI-WPF / Presentacion</td><td>Entidades + Logica</td><td>Clic derecho → Referencias → Proyectos</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 03 DIAGRAMAS ═══════════════════════════════════════════════ -->
+<section id="diagramas" class="section">
+  <div class="container">
+    <div class="sec-label">03 — Diagramas de Clases</div>
+    <h2 class="sec-title">Diagramas por Patrón</h2>
+    <p class="sec-lead">Visualiza las relaciones entre interfaces, implementaciones y dependencias.</p>
+
+    <!-- Tabs selector -->
+    <div class="diagram-tabs" id="diagramTabs">
+      <button class="dtab active" data-d="dao">Patrón DAO</button>
+      <button class="dtab" data-d="repo">Patrón Repository</button>
+      <button class="dtab" data-d="service">Capa Lógica</button>
+      <button class="dtab" data-d="full">Diagrama Completo</button>
+    </div>
+
+    <!-- DAO -->
+    <div class="diagram-pane active" id="d-dao">
+      <div class="diagram-box">
+        <svg viewBox="0 0 880 440" class="uml-svg" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arr-real" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,1 L10,6 L0,11" fill="none" stroke="#5b8dee" stroke-width="1.5"/></marker>
+            <marker id="arr-dep" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L9,5 L0,10" fill="none" stroke="#64748b" stroke-width="1.5"/></marker>
+          </defs>
+          <!-- Producto -->
+          <g transform="translate(20,50)">
+            <rect width="195" height="172" rx="4" fill="#1a2035" stroke="#f0c040" stroke-width="1.5"/>
+            <rect width="195" height="36" rx="4" fill="#2a2510" stroke="#f0c040" stroke-width="1.5"/>
+            <text x="98" y="14" fill="#8a97b8" font-size="9" text-anchor="middle" font-style="italic" font-family="JetBrains Mono,monospace">«entity»</text>
+            <text x="98" y="29" fill="#e2e8f4" font-size="12" text-anchor="middle" font-weight="700" font-family="Syne,sans-serif">Producto</text>
+            <line x1="0" y1="36" x2="195" y2="36" stroke="#2a3350"/>
+            <text x="12" y="56" fill="#c0cce8" font-size="10" font-family="JetBrains Mono,monospace">+ Id : int</text>
+            <text x="12" y="74" fill="#c0cce8" font-size="10" font-family="JetBrains Mono,monospace">+ Nombre : string</text>
+            <text x="12" y="92" fill="#c0cce8" font-size="10" font-family="JetBrains Mono,monospace">+ Precio : decimal</text>
+            <text x="12" y="110" fill="#c0cce8" font-size="10" font-family="JetBrains Mono,monospace">+ Stock : int</text>
+            <text x="12" y="128" fill="#c0cce8" font-size="10" font-family="JetBrains Mono,monospace">+ Activo : bool</text>
+            <line x1="0" y1="140" x2="195" y2="140" stroke="#2a3350"/>
+            <text x="12" y="158" fill="#c0cce8" font-size="10" font-family="JetBrains Mono,monospace">+ ToString() : string</text>
+          </g>
+          <!-- Conexion -->
+          <g transform="translate(20,265)">
+            <rect width="195" height="108" rx="4" fill="#1a2035" stroke="#a78bfa" stroke-width="1.5"/>
+            <rect width="195" height="36" rx="4" fill="#221a3a" stroke="#a78bfa" stroke-width="1.5"/>
+            <text x="98" y="14" fill="#8a97b8" font-size="9" text-anchor="middle" font-style="italic" font-family="JetBrains Mono,monospace">«infrastructure»</text>
+            <text x="98" y="29" fill="#e2e8f4" font-size="12" text-anchor="middle" font-weight="700" font-family="Syne,sans-serif">Conexion</text>
+            <line x1="0" y1="36" x2="195" y2="36" stroke="#2a3350"/>
+            <text x="12" y="56" fill="#c0cce8" font-size="10" font-family="JetBrains Mono,monospace">- _cadena : string</text>
+            <line x1="0" y1="68" x2="195" y2="68" stroke="#2a3350"/>
+            <text x="12" y="86" fill="#c0cce8" font-size="10" font-family="JetBrains Mono,monospace">+ ObtenerConexion()</text>
+            <text x="12" y="102" fill="#8a97b8" font-size="9" font-family="JetBrains Mono,monospace">  : SqlConnection</text>
+          </g>
+          <!-- IProductoDAO -->
+          <g transform="translate(295,20)">
+            <rect width="220" height="202" rx="4" fill="#1a2035" stroke="#5b8dee" stroke-width="1.5"/>
+            <rect width="220" height="36" rx="4" fill="#1a2a4a" stroke="#5b8dee" stroke-width="1.5"/>
+            <text x="110" y="14" fill="#8a97b8" font-size="9" text-anchor="middle" font-style="italic" font-family="JetBrains Mono,monospace">«interface»</text>
+            <text x="110" y="29" fill="#e2e8f4" font-size="12" text-anchor="middle" font-weight="700" font-family="Syne,sans-serif">IProductoDAO</text>
+            <line x1="0" y1="36" x2="220" y2="36" stroke="#2a3350"/>
+            <text x="12" y="58" fill="#5b8dee" font-size="10" font-style="italic" font-family="JetBrains Mono,monospace">+ ObtenerTodos()</text>
+            <text x="12" y="74" fill="#8a97b8" font-size="9" font-family="JetBrains Mono,monospace">  : List&lt;Producto&gt;</text>
+            <text x="12" y="94" fill="#5b8dee" font-size="10" font-style="italic" font-family="JetBrains Mono,monospace">+ ObtenerPorId(id:int)</text>
+            <text x="12" y="110" fill="#8a97b8" font-size="9" font-family="JetBrains Mono,monospace">  : Producto</text>
+            <text x="12" y="130" fill="#5b8dee" font-size="10" font-style="italic" font-family="JetBrains Mono,monospace">+ Insertar(p:Producto)</text>
+            <text x="12" y="150" fill="#5b8dee" font-size="10" font-style="italic" font-family="JetBrains Mono,monospace">+ Actualizar(p:Producto)</text>
+            <text x="12" y="170" fill="#5b8dee" font-size="10" font-style="italic" font-family="JetBrains Mono,monospace">+ Eliminar(id:int)</text>
+          </g>
+          <!-- ProductoDAO -->
+          <g transform="translate(295,268)">
+            <rect width="220" height="152" rx="4" fill="#1a2035" stroke="#38c9d4" stroke-width="1.5"/>
+            <rect width="220" height="36" rx="4" fill="#0f2a30" stroke="#38c9d4" stroke-width="1.5"/>
+            <text x="110" y="14" fill="#8a97b8" font-size="9" text-anchor="middle" font-style="italic" font-family="JetBrains Mono,monospace">«class»</text>
+            <text x="110" y="29" fill="#e2e8f4" font-size="12" text-anchor="middle" font-weight="700" font-family="Syne,sans-serif">ProductoDAO</text>
+            <line x1="0" y1="36" x2="220" y2="36" stroke="#2a3350"/>
+            <text x="12" y="56" fill="#c0cce8" font-size="10" font-family="JetBrains Mono,monospace">- _conexion : Conexion</text>
+            <line x1="0" y1="68" x2="220" y2="68" stroke="#2a3350"/>
+            <text x="12" y="88" fill="#c0cce8" font-size="10" font-family="JetBrains Mono,monospace">+ ObtenerTodos()</text>
+            <text x="12" y="106" fill="#c0cce8" font-size="10" font-family="JetBrains Mono,monospace">+ ObtenerPorId(id)</text>
+            <text x="12" y="124" fill="#c0cce8" font-size="10" font-family="JetBrains Mono,monospace">- Mapear(r) : Producto</text>
+            <text x="12" y="142" fill="#c0cce8" font-size="10" font-family="JetBrains Mono,monospace">- AgregarParams(cmd, p)</text>
+          </g>
+          <!-- SQL Server -->
+          <g transform="translate(620,50)">
+            <rect width="210" height="90" rx="4" fill="#1a2035" stroke="#3dd68c" stroke-width="1.5"/>
+            <rect width="210" height="36" rx="4" fill="#0f2a1a" stroke="#3dd68c" stroke-width="1.5"/>
+            <text x="105" y="14" fill="#8a97b8" font-size="9" text-anchor="middle" font-style="italic" font-family="JetBrains Mono,monospace">«database»</text>
+            <text x="105" y="29" fill="#e2e8f4" font-size="12" text-anchor="middle" font-weight="700" font-family="Syne,sans-serif">SQL Server</text>
+            <line x1="0" y1="36" x2="210" y2="36" stroke="#2a3350"/>
+            <text x="12" y="56" fill="#c0cce8" font-size="10" font-family="JetBrains Mono,monospace">TiendaDB</text>
+            <text x="12" y="74" fill="#c0cce8" font-size="10" font-family="JetBrains Mono,monospace">dbo.Productos</text>
+          </g>
+          <!-- Arrows -->
+          <line x1="405" y1="222" x2="405" y2="268" stroke="#5b8dee" stroke-dasharray="6,3" stroke-width="1.5" marker-end="url(#arr-real)"/>
+          <line x1="295" y1="344" x2="215" y2="320" stroke="#64748b" stroke-dasharray="4,3" stroke-width="1.5" marker-end="url(#arr-dep)"/>
+          <line x1="360" y1="268" x2="155" y2="200" stroke="#64748b" stroke-dasharray="4,3" stroke-width="1.5" marker-end="url(#arr-dep)"/>
+          <line x1="515" y1="344" x2="620" y2="110" stroke="#64748b" stroke-dasharray="4,3" stroke-width="1.5" marker-end="url(#arr-dep)"/>
+          <!-- Labels -->
+          <text x="388" y="248" fill="#5b8dee" font-size="9" font-family="JetBrains Mono,monospace">realiza</text>
+          <text x="225" y="345" fill="#64748b" font-size="9" font-family="JetBrains Mono,monospace">usa</text>
+          <text x="620" y="240" fill="#64748b" font-size="9" font-family="JetBrains Mono,monospace">accede</text>
+        </svg>
+      </div>
+      <div class="uml-legend">
+        <span class="leg leg-iface">«interface»</span>
+        <span class="leg leg-class">«class»</span>
+        <span class="leg leg-entity">«entity»</span>
+        <span class="leg leg-infra">«infrastructure»</span>
+        <span class="leg leg-db">«database»</span>
+        <span class="leg leg-real">── realiza (implements)</span>
+        <span class="leg leg-dep">- - usa (depends)</span>
+      </div>
+    </div>
+
+    <!-- REPOSITORY -->
+    <div class="diagram-pane" id="d-repo">
+      <div class="diagram-box">
+        <svg viewBox="0 0 880 380" class="uml-svg" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arr-r1" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,1 L10,6 L0,11" fill="none" stroke="#5b8dee" stroke-width="1.5"/></marker>
+            <marker id="arr-r2" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L9,5 L0,10" fill="none" stroke="#64748b" stroke-width="1.5"/></marker>
+          </defs>
+          <!-- ProductoService (cliente) -->
+          <g transform="translate(20,90)">
+            <rect width="185" height="130" rx="4" fill="#1a2035" stroke="#f06060" stroke-width="1.5"/>
+            <rect width="185" height="36" rx="4" fill="#2a1010" stroke="#f06060" stroke-width="1.5"/>
+            <text x="93" y="14" fill="#8a97b8" font-size="9" text-anchor="middle" font-style="italic" font-family="JetBrains Mono,monospace">«service»</text>
+            <text x="93" y="29" fill="#e2e8f4" font-size="12" text-anchor="middle" font-weight="700" font-family="Syne,sans-serif">ProductoService</text>
+            <line x1="0" y1="36" x2="185" y2="36" stroke="#2a3350"/>
+            <text x="12" y="56" fill="#c0cce8" font-size="10" font-family="JetBrains Mono,monospace">- _repo</text>
+            <text x="12" y="72" fill="#8a97b8" font-size="9" font-family="JetBrains Mono,monospace">  :IProductoRepository</text>
+            <line x1="0" y1="84" x2="185" y2="84" stroke="#2a3350"/>
+            <text x="12" y="102" fill="#c0cce8" font-size="10" font-family="JetBrains Mono,monospace">+ GuardarProducto(p)</text>
+            <text x="12" y="118" fill="#c0cce8" font-size="10" font-family="JetBrains Mono,monospace">- Validar(p)</text>
+          </g>
+          <!-- IProductoRepository -->
+          <g transform="translate(290,20)">
+            <rect width="215" height="210" rx="4" fill="#1a2035" stroke="#5b8dee" stroke-width="1.5"/>
+            <rect width="215" height="36" rx="4" fill="#1a2a4a" stroke="#5b8dee" stroke-width="1.5"/>
+            <text x="108" y="14" fill="#8a97b8" font-size="9" text-anchor="middle" font-style="italic" font-family="JetBrains Mono,monospace">«interface»</text>
+            <text x="108" y="29" fill="#e2e8f4" font-size="12" text-anchor="middle" font-weight="700" font-family="Syne,sans-serif">IProductoRepository</text>
+            <line x1="0" y1="36" x2="215" y2="36" stroke="#2a3350"/>
+            <text x="12" y="60" fill="#5b8dee" font-size="10" font-style="italic" font-family="JetBrains Mono,monospace">+ GetAll():List&lt;Producto&gt;</text>
+            <text x="12" y="82" fill="#5b8dee" font-size="10" font-style="italic" font-family="JetBrains Mono,monospace">+ GetById(id):Producto</text>
+            <text x="12" y="104" fill="#5b8dee" font-size="10" font-style="italic" font-family="JetBrains Mono,monospace">+ Add(p:Producto)</text>
+            <text x="12" y="126" fill="#5b8dee" font-size="10" font-style="italic" font-family="JetBrains Mono,monospace">+ Update(p:Producto)</text>
+            <text x="12" y="148" fill="#5b8dee" font-size="10" font-style="italic" font-family="JetBrains Mono,monospace">+ Delete(id:int)</text>
+          </g>
+          <!-- ProductoRepository -->
+          <g transform="translate(290,278)">
+            <rect width="215" height="90" rx="4" fill="#1a2035" stroke="#38c9d4" stroke-width="1.5"/>
+            <rect width="215" height="36" rx="4" fill="#0f2a30" stroke="#38c9d4" stroke-width="1.5"/>
+            <text x="108" y="14" fill="#8a97b8" font-size="9" text-anchor="middle" font-style="italic" font-family="JetBrains Mono,monospace">«class»</text>
+            <text x="108" y="29" fill="#e2e8f4" font-size="12" text-anchor="middle" font-weight="700" font-family="Syne,sans-serif">ProductoRepository</text>
+            <line x1="0" y1="36" x2="215" y2="36" stroke="#2a3350"/>
+            <text x="12" y="56" fill="#c0cce8" font-size="10" font-family="JetBrains Mono,monospace">- _dao : IProductoDAO</text>
+            <line x1="0" y1="68" x2="215" y2="68" stroke="#2a3350"/>
+            <text x="12" y="84" fill="#c0cce8" font-size="10" font-family="JetBrains Mono,monospace">+ ProductoRepository(dao)</text>
+          </g>
+          <!-- IProductoDAO ref -->
+          <g transform="translate(610,90)">
+            <rect width="210" height="130" rx="4" fill="#1a2035" stroke="#5b8dee" stroke-width="1.3" opacity="0.7"/>
+            <rect width="210" height="36" rx="4" fill="#1a2a4a" stroke="#5b8dee" stroke-width="1.3" opacity="0.7"/>
+            <text x="105" y="14" fill="#8a97b8" font-size="9" text-anchor="middle" font-style="italic" font-family="JetBrains Mono,monospace">«interface»</text>
+            <text x="105" y="29" fill="#c0cce8" font-size="12" text-anchor="middle" font-weight="700" font-family="Syne,sans-serif">IProductoDAO</text>
+            <line x1="0" y1="36" x2="210" y2="36" stroke="#2a3350"/>
+            <text x="12" y="56" fill="#8a97b8" font-size="10" font-family="JetBrains Mono,monospace">+ ObtenerTodos()</text>
+            <text x="12" y="74" fill="#8a97b8" font-size="10" font-family="JetBrains Mono,monospace">+ Insertar(p)</text>
+            <text x="12" y="92" fill="#8a97b8" font-size="10" font-family="JetBrains Mono,monospace">+ Actualizar(p)</text>
+            <text x="12" y="110" fill="#8a97b8" font-size="10" font-family="JetBrains Mono,monospace">+ Eliminar(id)</text>
+          </g>
+          <!-- Arrows -->
+          <line x1="205" y1="155" x2="290" y2="130" stroke="#64748b" stroke-dasharray="4,3" stroke-width="1.5" marker-end="url(#arr-r2)"/>
+          <line x1="398" y1="230" x2="398" y2="278" stroke="#5b8dee" stroke-dasharray="6,3" stroke-width="1.5" marker-end="url(#arr-r1)"/>
+          <line x1="505" y1="323" x2="610" y2="180" stroke="#64748b" stroke-dasharray="4,3" stroke-width="1.5" marker-end="url(#arr-r2)"/>
+          <text x="215" y="140" fill="#64748b" font-size="9" font-family="JetBrains Mono,monospace">usa (DI)</text>
+          <text x="402" y="257" fill="#5b8dee" font-size="9" font-family="JetBrains Mono,monospace">realiza</text>
+          <text x="540" y="295" fill="#64748b" font-size="9" font-family="JetBrains Mono,monospace">delega a</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- SERVICE -->
+    <div class="diagram-pane" id="d-service">
+      <div class="diagram-box">
+        <svg viewBox="0 0 700 340" class="uml-svg" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arr-s1" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,1 L10,6 L0,11" fill="none" stroke="#5b8dee" stroke-width="1.5"/></marker>
+            <marker id="arr-s2" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L9,5 L0,10" fill="none" stroke="#64748b" stroke-width="1.5"/></marker>
+          </defs>
+          <!-- Presentacion -->
+          <g transform="translate(20,100)">
+            <rect width="180" height="120" rx="4" fill="#1a2035" stroke="#f0c040" stroke-width="1.5"/>
+            <rect width="180" height="36" rx="4" fill="#2a2510" stroke="#f0c040" stroke-width="1.5"/>
+            <text x="90" y="14" fill="#8a97b8" font-size="9" text-anchor="middle" font-style="italic" font-family="JetBrains Mono,monospace">«view»</text>
+            <text x="90" y="29" fill="#e2e8f4" font-size="12" text-anchor="middle" font-weight="700" font-family="Syne,sans-serif">MainWindow</text>
+            <line x1="0" y1="36" x2="180" y2="36" stroke="#2a3350"/>
+            <text x="12" y="56" fill="#c0cce8" font-size="10" font-family="JetBrains Mono,monospace">- _service</text>
+            <text x="12" y="72" fill="#8a97b8" font-size="9" font-family="JetBrains Mono,monospace">  :ProductoService</text>
+            <line x1="0" y1="84" x2="180" y2="84" stroke="#2a3350"/>
+            <text x="12" y="102" fill="#c0cce8" font-size="10" font-family="JetBrains Mono,monospace">+ BtnGuardar_Click()</text>
+            <text x="12" y="118" fill="#c0cce8" font-size="10" font-family="JetBrains Mono,monospace">+ CargarProductos()</text>
+          </g>
+          <!-- ProductoService -->
+          <g transform="translate(270,20)">
+            <rect width="200" height="190" rx="4" fill="#1a2035" stroke="#f06060" stroke-width="1.5"/>
+            <rect width="200" height="36" rx="4" fill="#2a1010" stroke="#f06060" stroke-width="1.5"/>
+            <text x="100" y="14" fill="#8a97b8" font-size="9" text-anchor="middle" font-style="italic" font-family="JetBrains Mono,monospace">«service»</text>
+            <text x="100" y="29" fill="#e2e8f4" font-size="12" text-anchor="middle" font-weight="700" font-family="Syne,sans-serif">ProductoService</text>
+            <line x1="0" y1="36" x2="200" y2="36" stroke="#2a3350"/>
+            <text x="12" y="56" fill="#c0cce8" font-size="10" font-family="JetBrains Mono,monospace">- _repo:IProductoRepo</text>
+            <line x1="0" y1="68" x2="200" y2="68" stroke="#2a3350"/>
+            <text x="12" y="88" fill="#c0cce8" font-size="10" font-family="JetBrains Mono,monospace">+ ObtenerProductos()</text>
+            <text x="12" y="106" fill="#c0cce8" font-size="10" font-family="JetBrains Mono,monospace">+ GuardarProducto(p)</text>
+            <text x="12" y="124" fill="#c0cce8" font-size="10" font-family="JetBrains Mono,monospace">+ ActualizarProducto(p)</text>
+            <text x="12" y="142" fill="#c0cce8" font-size="10" font-family="JetBrains Mono,monospace">+ EliminarProducto(id)</text>
+            <text x="12" y="160" fill="#f06060" font-size="10" font-family="JetBrains Mono,monospace">- Validar(p:Producto)</text>
+          </g>
+          <!-- IProductoRepository -->
+          <g transform="translate(530,80)">
+            <rect width="150" height="160" rx="4" fill="#1a2035" stroke="#5b8dee" stroke-width="1.5"/>
+            <rect width="150" height="36" rx="4" fill="#1a2a4a" stroke="#5b8dee" stroke-width="1.5"/>
+            <text x="75" y="14" fill="#8a97b8" font-size="9" text-anchor="middle" font-style="italic" font-family="JetBrains Mono,monospace">«interface»</text>
+            <text x="75" y="29" fill="#e2e8f4" font-size="11" text-anchor="middle" font-weight="700" font-family="Syne,sans-serif">IProductoRepo</text>
+            <line x1="0" y1="36" x2="150" y2="36" stroke="#2a3350"/>
+            <text x="8" y="58" fill="#5b8dee" font-size="9.5" font-style="italic" font-family="JetBrains Mono,monospace">+ GetAll()</text>
+            <text x="8" y="76" fill="#5b8dee" font-size="9.5" font-style="italic" font-family="JetBrains Mono,monospace">+ GetById(id)</text>
+            <text x="8" y="94" fill="#5b8dee" font-size="9.5" font-style="italic" font-family="JetBrains Mono,monospace">+ Add(p)</text>
+            <text x="8" y="112" fill="#5b8dee" font-size="9.5" font-style="italic" font-family="JetBrains Mono,monospace">+ Update(p)</text>
+            <text x="8" y="130" fill="#5b8dee" font-size="9.5" font-style="italic" font-family="JetBrains Mono,monospace">+ Delete(id)</text>
+          </g>
+          <!-- Arrows -->
+          <line x1="200" y1="160" x2="270" y2="120" stroke="#64748b" stroke-dasharray="4,3" stroke-width="1.5" marker-end="url(#arr-s2)"/>
+          <line x1="470" y1="115" x2="530" y2="150" stroke="#64748b" stroke-dasharray="4,3" stroke-width="1.5" marker-end="url(#arr-s2)"/>
+          <text x="210" y="135" fill="#64748b" font-size="9" font-family="JetBrains Mono,monospace">new / usa</text>
+          <text x="480" y="140" fill="#64748b" font-size="9" font-family="JetBrains Mono,monospace">usa (DI)</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- COMPLETO -->
+    <div class="diagram-pane" id="d-full">
+      <div class="diagram-box">
+        <svg viewBox="0 0 980 520" class="uml-svg" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="af1" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,1 L10,6 L0,11" fill="none" stroke="#5b8dee" stroke-width="1.5"/></marker>
+            <marker id="af2" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L9,5 L0,10" fill="none" stroke="#64748b" stroke-width="1.5"/></marker>
+          </defs>
+          <!-- MainWindow -->
+          <g transform="translate(10,30)">
+            <rect width="165" height="120" rx="4" fill="#1a2035" stroke="#f0c040" stroke-width="1.5"/>
+            <rect width="165" height="34" rx="4" fill="#2a2510" stroke="#f0c040" stroke-width="1.5"/>
+            <text x="83" y="13" fill="#8a97b8" font-size="8" text-anchor="middle" font-style="italic" font-family="JetBrains Mono,monospace">«view»</text>
+            <text x="83" y="27" fill="#e2e8f4" font-size="11" text-anchor="middle" font-weight="700" font-family="Syne,sans-serif">MainWindow</text>
+            <line x1="0" y1="34" x2="165" y2="34" stroke="#2a3350"/>
+            <text x="8" y="52" fill="#c0cce8" font-size="9" font-family="JetBrains Mono,monospace">- _service:ProductoSvc</text>
+            <line x1="0" y1="64" x2="165" y2="64" stroke="#2a3350"/>
+            <text x="8" y="82" fill="#c0cce8" font-size="9" font-family="JetBrains Mono,monospace">+ BtnGuardar_Click()</text>
+            <text x="8" y="98" fill="#c0cce8" font-size="9" font-family="JetBrains Mono,monospace">+ CargarProductos()</text>
+            <text x="8" y="114" fill="#c0cce8" font-size="9" font-family="JetBrains Mono,monospace">+ BtnEliminar_Click()</text>
+          </g>
+          <!-- ProductoService -->
+          <g transform="translate(230,20)">
+            <rect width="185" height="175" rx="4" fill="#1a2035" stroke="#f06060" stroke-width="1.5"/>
+            <rect width="185" height="34" rx="4" fill="#2a1010" stroke="#f06060" stroke-width="1.5"/>
+            <text x="93" y="13" fill="#8a97b8" font-size="8" text-anchor="middle" font-style="italic" font-family="JetBrains Mono,monospace">«service»</text>
+            <text x="93" y="27" fill="#e2e8f4" font-size="11" text-anchor="middle" font-weight="700" font-family="Syne,sans-serif">ProductoService</text>
+            <line x1="0" y1="34" x2="185" y2="34" stroke="#2a3350"/>
+            <text x="8" y="52" fill="#c0cce8" font-size="9" font-family="JetBrains Mono,monospace">- _repo:IProductoRepo</text>
+            <line x1="0" y1="64" x2="185" y2="64" stroke="#2a3350"/>
+            <text x="8" y="82" fill="#c0cce8" font-size="9" font-family="JetBrains Mono,monospace">+ ObtenerProductos()</text>
+            <text x="8" y="98" fill="#c0cce8" font-size="9" font-family="JetBrains Mono,monospace">+ GuardarProducto(p)</text>
+            <text x="8" y="114" fill="#c0cce8" font-size="9" font-family="JetBrains Mono,monospace">+ ActualizarProducto(p)</text>
+            <text x="8" y="130" fill="#c0cce8" font-size="9" font-family="JetBrains Mono,monospace">+ EliminarProducto(id)</text>
+            <text x="8" y="146" fill="#f06060" font-size="9" font-family="JetBrains Mono,monospace">- Validar(p)</text>
+          </g>
+          <!-- Producto -->
+          <g transform="translate(230,250)">
+            <rect width="185" height="128" rx="4" fill="#1a2035" stroke="#f0c040" stroke-width="1.5"/>
+            <rect width="185" height="34" rx="4" fill="#2a2510" stroke="#f0c040" stroke-width="1.5"/>
+            <text x="93" y="13" fill="#8a97b8" font-size="8" text-anchor="middle" font-style="italic" font-family="JetBrains Mono,monospace">«entity»</text>
+            <text x="93" y="27" fill="#e2e8f4" font-size="11" text-anchor="middle" font-weight="700" font-family="Syne,sans-serif">Producto</text>
+            <line x1="0" y1="34" x2="185" y2="34" stroke="#2a3350"/>
+            <text x="8" y="52" fill="#c0cce8" font-size="9" font-family="JetBrains Mono,monospace">+ Id : int</text>
+            <text x="8" y="68" fill="#c0cce8" font-size="9" font-family="JetBrains Mono,monospace">+ Nombre : string</text>
+            <text x="8" y="84" fill="#c0cce8" font-size="9" font-family="JetBrains Mono,monospace">+ Precio : decimal</text>
+            <text x="8" y="100" fill="#c0cce8" font-size="9" font-family="JetBrains Mono,monospace">+ Stock : int</text>
+            <text x="8" y="116" fill="#c0cce8" font-size="9" font-family="JetBrains Mono,monospace">+ Activo : bool</text>
+          </g>
+          <!-- IProductoRepository -->
+          <g transform="translate(485,20)">
+            <rect width="185" height="160" rx="4" fill="#1a2035" stroke="#5b8dee" stroke-width="1.5"/>
+            <rect width="185" height="34" rx="4" fill="#1a2a4a" stroke="#5b8dee" stroke-width="1.5"/>
+            <text x="93" y="13" fill="#8a97b8" font-size="8" text-anchor="middle" font-style="italic" font-family="JetBrains Mono,monospace">«interface»</text>
+            <text x="93" y="27" fill="#e2e8f4" font-size="11" text-anchor="middle" font-weight="700" font-family="Syne,sans-serif">IProductoRepository</text>
+            <line x1="0" y1="34" x2="185" y2="34" stroke="#2a3350"/>
+            <text x="8" y="54" fill="#5b8dee" font-size="9" font-style="italic" font-family="JetBrains Mono,monospace">+ GetAll()</text>
+            <text x="8" y="72" fill="#5b8dee" font-size="9" font-style="italic" font-family="JetBrains Mono,monospace">+ GetById(id)</text>
+            <text x="8" y="90" fill="#5b8dee" font-size="9" font-style="italic" font-family="JetBrains Mono,monospace">+ Add(p)</text>
+            <text x="8" y="108" fill="#5b8dee" font-size="9" font-style="italic" font-family="JetBrains Mono,monospace">+ Update(p)</text>
+            <text x="8" y="126" fill="#5b8dee" font-size="9" font-style="italic" font-family="JetBrains Mono,monospace">+ Delete(id)</text>
+          </g>
+          <!-- ProductoRepository -->
+          <g transform="translate(485,250)">
+            <rect width="185" height="90" rx="4" fill="#1a2035" stroke="#38c9d4" stroke-width="1.5"/>
+            <rect width="185" height="34" rx="4" fill="#0f2a30" stroke="#38c9d4" stroke-width="1.5"/>
+            <text x="93" y="13" fill="#8a97b8" font-size="8" text-anchor="middle" font-style="italic" font-family="JetBrains Mono,monospace">«class»</text>
+            <text x="93" y="27" fill="#e2e8f4" font-size="11" text-anchor="middle" font-weight="700" font-family="Syne,sans-serif">ProductoRepository</text>
+            <line x1="0" y1="34" x2="185" y2="34" stroke="#2a3350"/>
+            <text x="8" y="52" fill="#c0cce8" font-size="9" font-family="JetBrains Mono,monospace">- _dao:IProductoDAO</text>
+            <line x1="0" y1="64" x2="185" y2="64" stroke="#2a3350"/>
+            <text x="8" y="80" fill="#c0cce8" font-size="9" font-family="JetBrains Mono,monospace">+ ProductoRepository(dao)</text>
+          </g>
+          <!-- IProductoDAO -->
+          <g transform="translate(740,20)">
+            <rect width="185" height="160" rx="4" fill="#1a2035" stroke="#5b8dee" stroke-width="1.5"/>
+            <rect width="185" height="34" rx="4" fill="#1a2a4a" stroke="#5b8dee" stroke-width="1.5"/>
+            <text x="93" y="13" fill="#8a97b8" font-size="8" text-anchor="middle" font-style="italic" font-family="JetBrains Mono,monospace">«interface»</text>
+            <text x="93" y="27" fill="#e2e8f4" font-size="11" text-anchor="middle" font-weight="700" font-family="Syne,sans-serif">IProductoDAO</text>
+            <line x1="0" y1="34" x2="185" y2="34" stroke="#2a3350"/>
+            <text x="8" y="54" fill="#5b8dee" font-size="9" font-style="italic" font-family="JetBrains Mono,monospace">+ ObtenerTodos()</text>
+            <text x="8" y="72" fill="#5b8dee" font-size="9" font-style="italic" font-family="JetBrains Mono,monospace">+ ObtenerPorId(id)</text>
+            <text x="8" y="90" fill="#5b8dee" font-size="9" font-style="italic" font-family="JetBrains Mono,monospace">+ Insertar(p)</text>
+            <text x="8" y="108" fill="#5b8dee" font-size="9" font-style="italic" font-family="JetBrains Mono,monospace">+ Actualizar(p)</text>
+            <text x="8" y="126" fill="#5b8dee" font-size="9" font-style="italic" font-family="JetBrains Mono,monospace">+ Eliminar(id)</text>
+          </g>
+          <!-- ProductoDAO -->
+          <g transform="translate(740,250)">
+            <rect width="185" height="108" rx="4" fill="#1a2035" stroke="#38c9d4" stroke-width="1.5"/>
+            <rect width="185" height="34" rx="4" fill="#0f2a30" stroke="#38c9d4" stroke-width="1.5"/>
+            <text x="93" y="13" fill="#8a97b8" font-size="8" text-anchor="middle" font-style="italic" font-family="JetBrains Mono,monospace">«class»</text>
+            <text x="93" y="27" fill="#e2e8f4" font-size="11" text-anchor="middle" font-weight="700" font-family="Syne,sans-serif">ProductoDAO</text>
+            <line x1="0" y1="34" x2="185" y2="34" stroke="#2a3350"/>
+            <text x="8" y="52" fill="#c0cce8" font-size="9" font-family="JetBrains Mono,monospace">- _conexion:Conexion</text>
+            <line x1="0" y1="64" x2="185" y2="64" stroke="#2a3350"/>
+            <text x="8" y="80" fill="#c0cce8" font-size="9" font-family="JetBrains Mono,monospace">+ ObtenerTodos()</text>
+            <text x="8" y="96" fill="#c0cce8" font-size="9" font-family="JetBrains Mono,monospace">- Mapear() / AgregarParams()</text>
+          </g>
+          <!-- SQL Server -->
+          <g transform="translate(740,410)">
+            <rect width="185" height="80" rx="4" fill="#1a2035" stroke="#3dd68c" stroke-width="1.5"/>
+            <rect width="185" height="34" rx="4" fill="#0f2a1a" stroke="#3dd68c" stroke-width="1.5"/>
+            <text x="93" y="13" fill="#8a97b8" font-size="8" text-anchor="middle" font-style="italic" font-family="JetBrains Mono,monospace">«database»</text>
+            <text x="93" y="27" fill="#e2e8f4" font-size="11" text-anchor="middle" font-weight="700" font-family="Syne,sans-serif">SQL Server</text>
+            <line x1="0" y1="34" x2="185" y2="34" stroke="#2a3350"/>
+            <text x="8" y="52" fill="#c0cce8" font-size="9" font-family="JetBrains Mono,monospace">TiendaDB · dbo.Productos</text>
+          </g>
+          <!-- Arrows -->
+          <line x1="175" y1="90" x2="230" y2="90" stroke="#64748b" stroke-dasharray="4,3" stroke-width="1.5" marker-end="url(#af2)"/>
+          <line x1="415" y1="100" x2="485" y2="100" stroke="#64748b" stroke-dasharray="4,3" stroke-width="1.5" marker-end="url(#af2)"/>
+          <line x1="577" y1="180" x2="577" y2="250" stroke="#5b8dee" stroke-dasharray="6,3" stroke-width="1.5" marker-end="url(#af1)"/>
+          <line x1="670" y1="295" x2="740" y2="295" stroke="#64748b" stroke-dasharray="4,3" stroke-width="1.5" marker-end="url(#af2)"/>
+          <line x1="832" y1="180" x2="832" y2="250" stroke="#5b8dee" stroke-dasharray="6,3" stroke-width="1.5" marker-end="url(#af1)"/>
+          <line x1="832" y1="358" x2="832" y2="410" stroke="#64748b" stroke-dasharray="4,3" stroke-width="1.5" marker-end="url(#af2)"/>
+          <line x1="322" y1="195" x2="322" y2="250" stroke="#64748b" stroke-dasharray="4,3" stroke-width="1.5" marker-end="url(#af2)"/>
+        </svg>
+      </div>
+      <div class="uml-legend">
+        <span class="leg leg-iface">«interface»</span>
+        <span class="leg leg-class">«class» (impl)</span>
+        <span class="leg leg-entity">«entity»</span>
+        <span class="leg leg-service">«service»</span>
+        <span class="leg leg-db">«database»</span>
+        <span class="leg leg-real">── realiza</span>
+        <span class="leg leg-dep">- - usa/delega</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 04 PASO A PASO ════════════════════════════════════════════ -->
+<section id="paso-a-paso" class="section section--dark">
+  <div class="container">
+    <div class="sec-label">04 — Implementación</div>
+    <h2 class="sec-title">Paso a Paso Completo</h2>
+    <p class="sec-lead">Desde crear la solución en Visual Studio 2022 hasta ejecutar la aplicación con WPF.</p>
+
+    <div class="steps">
+
+      <div class="step reveal">
+        <div class="step-n">01</div>
+        <div class="step-body">
+          <h3>Crear la Solución en blanco</h3>
+          <p>Visual Studio 2022 → <strong>Crear un proyecto nuevo</strong> → busca <em>Solución en blanco</em> → nombre: <code>SistemaProductos</code> → Crear.</p>
+          <div class="tip">💡 La solución en blanco es el contenedor. No tiene código. Solo agrupa los 5 proyectos.</div>
+          <div class="code-block"><div class="cb-label">Estructura final de la solución</div><pre><code>SistemaProductos.sln
+├── SistemaProductos.Entidades   (Biblioteca de Clases)
+├── SistemaProductos.Datos       (Biblioteca de Clases)
+├── SistemaProductos.Logica      (Biblioteca de Clases)
+├── SistemaProductos.Presentacion (Windows Forms — opcional)
+└── GUI-WPF                      (WPF Application)</code></pre></div>
+        </div>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-n">02</div>
+        <div class="step-body">
+          <h3>Proyecto Entidades → <code>Producto.cs</code></h3>
+          <p>Clic derecho solución → <strong>Agregar → Nuevo proyecto</strong> → <em>Biblioteca de clases (.NET Framework)</em> → nombre: <code>SistemaProductos.Entidades</code> → .NET Framework 4.8. Elimina <code>Class1.cs</code>.</p>
+          <div class="code-block"><div class="cb-label">Producto.cs</div><pre><code><span class="kw">namespace</span> SistemaProductos.Entidades
+{
+    <span class="kw">public class</span> <span class="cn">Producto</span>
+    {
+        <span class="kw">public int</span>     Id     { <span class="kw">get</span>; <span class="kw">set</span>; }
+        <span class="kw">public string</span>  Nombre { <span class="kw">get</span>; <span class="kw">set</span>; }
+        <span class="kw">public decimal</span> Precio { <span class="kw">get</span>; <span class="kw">set</span>; }
+        <span class="kw">public int</span>     Stock  { <span class="kw">get</span>; <span class="kw">set</span>; }
+        <span class="kw">public bool</span>    Activo { <span class="kw">get</span>; <span class="kw">set</span>; } = <span class="kw">true</span>;
+    }
+}</code></pre></div>
+        </div>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-n">03</div>
+        <div class="step-body">
+          <h3>Script SQL — TiendaDB</h3>
+          <p>Abre <strong>SQL Server Management Studio</strong> → conecta a <code>localhost</code> → nueva consulta → pega y ejecuta.</p>
+          <div class="code-block"><div class="cb-label">TiendaDB.sql</div><pre><code><span class="kw">CREATE DATABASE</span> TiendaDB;
+<span class="kw">GO</span>
+<span class="kw">USE</span> TiendaDB;
+<span class="kw">GO</span>
+<span class="kw">CREATE TABLE</span> Productos (
+    Id      <span class="kw">INT PRIMARY KEY IDENTITY</span>(1,1),
+    Nombre  <span class="kw">VARCHAR</span>(100)  <span class="kw">NOT NULL</span>,
+    Precio  <span class="kw">DECIMAL</span>(10,2) <span class="kw">NOT NULL</span>,
+    Stock   <span class="kw">INT           NOT NULL</span>,
+    Activo  <span class="kw">BIT           NOT NULL DEFAULT</span> 1
+);
+<span class="kw">GO</span>
+<span class="kw">INSERT INTO</span> Productos (Nombre, Precio, Stock, Activo) <span class="kw">VALUES</span>
+    (<span class="st">'Laptop Lenovo'</span>,   3500.00, 10, 1),
+    (<span class="st">'Mouse Logitech'</span>,   120.00, 50, 1),
+    (<span class="st">'Monitor Samsung'</span>,  980.00, 20, 1),
+    (<span class="st">'Teclado Mecánico'</span>, 450.00, 30, 1);
+<span class="kw">GO</span></code></pre></div>
+        </div>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-n">04</div>
+        <div class="step-body">
+          <h3>Proyecto Datos — <code>Conexion.cs</code></h3>
+          <p>Agrega proyecto <em>Biblioteca de clases</em> → <code>SistemaProductos.Datos</code>. Crea carpetas <code>DAO/</code> y <code>Repository/</code>. Agrega referencia a <strong>SistemaProductos.Entidades</strong> y a <strong>System.Configuration</strong>.</p>
+          <div class="tip">📌 System.Configuration: Referencias → Agregar referencia → Ensamblados → Framework → marca System.Configuration.</div>
+          <div class="code-block"><div class="cb-label">Conexion.cs</div><pre><code><span class="kw">using</span> System.Configuration;
+<span class="kw">using</span> System.Data.SqlClient;
+
+<span class="kw">namespace</span> SistemaProductos.Datos
+{
+    <span class="kw">public class</span> <span class="cn">Conexion</span>
+    {
+        <span class="kw">private readonly string</span> _cadena;
+
+        <span class="kw">public</span> <span class="cn">Conexion</span>()
+        {
+            _cadena = <span class="cn">ConfigurationManager</span>
+                        .ConnectionStrings[<span class="st">"TiendaDB"</span>]
+                        .ConnectionString;
+        }
+
+        <span class="kw">public</span> <span class="cn">SqlConnection</span> ObtenerConexion()
+            =&gt; <span class="kw">new</span> <span class="cn">SqlConnection</span>(_cadena);
+    }
+}</code></pre></div>
+        </div>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-n">05</div>
+        <div class="step-body">
+          <h3>Capa Datos — Interfaz DAO</h3>
+          <div class="code-block"><div class="cb-label">DAO/IProductoDAO.cs</div><pre><code><span class="kw">using</span> SistemaProductos.Entidades;
+<span class="kw">using</span> System.Collections.Generic;
+
+<span class="kw">namespace</span> SistemaProductos.Datos.DAO
+{
+    <span class="kw">public interface</span> <span class="cn">IProductoDAO</span>
+    {
+        <span class="cn">List</span>&lt;<span class="cn">Producto</span>&gt; ObtenerTodos();
+        <span class="cn">Producto</span>       ObtenerPorId(<span class="kw">int</span> id);
+        <span class="kw">void</span>           Insertar(<span class="cn">Producto</span> producto);
+        <span class="kw">void</span>           Actualizar(<span class="cn">Producto</span> producto);
+        <span class="kw">void</span>           Eliminar(<span class="kw">int</span> id);
+    }
+}</code></pre></div>
+        </div>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-n">06</div>
+        <div class="step-body">
+          <h3>Capa Datos — Implementación DAO (CRUD completo)</h3>
+          <div class="code-block"><div class="cb-label">DAO/ProductoDAO.cs</div><pre><code><span class="kw">using</span> SistemaProductos.Entidades;
+<span class="kw">using</span> System; <span class="kw">using</span> System.Collections.Generic;
+<span class="kw">using</span> System.Data.SqlClient;
+
+<span class="kw">namespace</span> SistemaProductos.Datos.DAO
+{
+    <span class="kw">public class</span> <span class="cn">ProductoDAO</span> : <span class="cn">IProductoDAO</span>
+    {
+        <span class="kw">private readonly</span> <span class="cn">Conexion</span> _cx;
+        <span class="kw">public</span> <span class="cn">ProductoDAO</span>() { _cx = <span class="kw">new</span> <span class="cn">Conexion</span>(); }
+
+        <span class="kw">public</span> <span class="cn">List</span>&lt;<span class="cn">Producto</span>&gt; ObtenerTodos()
+        {
+            <span class="kw">var</span> lista = <span class="kw">new</span> <span class="cn">List</span>&lt;<span class="cn">Producto</span>&gt;();
+            <span class="kw">try</span> {
+                <span class="kw">using</span> (<span class="kw">var</span> con = _cx.ObtenerConexion()) {
+                    <span class="kw">var</span> cmd = <span class="kw">new</span> <span class="cn">SqlCommand</span>(
+                        <span class="st">"SELECT Id,Nombre,Precio,Stock FROM Productos WHERE Activo=1"</span>, con);
+                    con.Open();
+                    <span class="kw">using</span> (<span class="kw">var</span> r = cmd.ExecuteReader())
+                        <span class="kw">while</span> (r.Read()) lista.Add(Mapear(r));
+                }
+            } <span class="kw">catch</span> (<span class="cn">SqlException</span> ex) {
+                <span class="kw">throw new</span> <span class="cn">Exception</span>(<span class="st">$"Error BD: {ex.Message}"</span>, ex);
+            }
+            <span class="kw">return</span> lista;
+        }
+
+        <span class="kw">public</span> <span class="cn">Producto</span> ObtenerPorId(<span class="kw">int</span> id)
+        {
+            <span class="kw">try</span> {
+                <span class="kw">using</span> (<span class="kw">var</span> con = _cx.ObtenerConexion()) {
+                    <span class="kw">var</span> cmd = <span class="kw">new</span> <span class="cn">SqlCommand</span>(
+                        <span class="st">"SELECT Id,Nombre,Precio,Stock FROM Productos WHERE Id=@Id"</span>, con);
+                    cmd.Parameters.AddWithValue(<span class="st">"@Id"</span>, id);
+                    con.Open();
+                    <span class="kw">using</span> (<span class="kw">var</span> r = cmd.ExecuteReader())
+                        <span class="kw">if</span> (r.Read()) <span class="kw">return</span> Mapear(r);
+                }
+            } <span class="kw">catch</span> (<span class="cn">SqlException</span> ex) {
+                <span class="kw">throw new</span> <span class="cn">Exception</span>(<span class="st">$"Error BD: {ex.Message}"</span>, ex);
+            }
+            <span class="kw">return null</span>;
+        }
+
+        <span class="kw">public void</span> Insertar(<span class="cn">Producto</span> p)
+        {
+            <span class="kw">try</span> {
+                <span class="kw">using</span> (<span class="kw">var</span> con = _cx.ObtenerConexion()) {
+                    <span class="kw">var</span> cmd = <span class="kw">new</span> <span class="cn">SqlCommand</span>(
+                        <span class="st">@"INSERT INTO Productos(Nombre,Precio,Stock,Activo)
+                          VALUES(@Nombre,@Precio,@Stock,1)"</span>, con);
+                    Params(cmd, p); con.Open(); cmd.ExecuteNonQuery();
+                }
+            } <span class="kw">catch</span> (<span class="cn">SqlException</span> ex) {
+                <span class="kw">throw new</span> <span class="cn">Exception</span>(<span class="st">$"Error al insertar: {ex.Message}"</span>, ex);
+            }
+        }
+
+        <span class="kw">public void</span> Actualizar(<span class="cn">Producto</span> p)
+        {
+            <span class="kw">try</span> {
+                <span class="kw">using</span> (<span class="kw">var</span> con = _cx.ObtenerConexion()) {
+                    <span class="kw">var</span> cmd = <span class="kw">new</span> <span class="cn">SqlCommand</span>(
+                        <span class="st">@"UPDATE Productos SET Nombre=@Nombre,
+                          Precio=@Precio, Stock=@Stock WHERE Id=@Id"</span>, con);
+                    cmd.Parameters.AddWithValue(<span class="st">"@Id"</span>, p.Id);
+                    Params(cmd, p); con.Open(); cmd.ExecuteNonQuery();
+                }
+            } <span class="kw">catch</span> (<span class="cn">SqlException</span> ex) {
+                <span class="kw">throw new</span> <span class="cn">Exception</span>(<span class="st">$"Error al actualizar: {ex.Message}"</span>, ex);
+            }
+        }
+
+        <span class="kw">public void</span> Eliminar(<span class="kw">int</span> id)
+        {
+            <span class="kw">try</span> {
+                <span class="kw">using</span> (<span class="kw">var</span> con = _cx.ObtenerConexion()) {
+                    <span class="kw">var</span> cmd = <span class="kw">new</span> <span class="cn">SqlCommand</span>(
+                        <span class="st">"UPDATE Productos SET Activo=0 WHERE Id=@Id"</span>, con);
+                    cmd.Parameters.AddWithValue(<span class="st">"@Id"</span>, id);
+                    con.Open(); cmd.ExecuteNonQuery();
+                }
+            } <span class="kw">catch</span> (<span class="cn">SqlException</span> ex) {
+                <span class="kw">throw new</span> <span class="cn">Exception</span>(<span class="st">$"Error al eliminar: {ex.Message}"</span>, ex);
+            }
+        }
+
+        <span class="kw">private</span> <span class="cn">Producto</span> Mapear(<span class="cn">SqlDataReader</span> r) =&gt; <span class="kw">new</span> <span class="cn">Producto</span> {
+            Id     = Convert.ToInt32(r[<span class="st">"Id"</span>]),
+            Nombre = r[<span class="st">"Nombre"</span>].ToString(),
+            Precio = Convert.ToDecimal(r[<span class="st">"Precio"</span>]),
+            Stock  = Convert.ToInt32(r[<span class="st">"Stock"</span>])
+        };
+        <span class="kw">private void</span> Params(<span class="cn">SqlCommand</span> cmd, <span class="cn">Producto</span> p) {
+            cmd.Parameters.AddWithValue(<span class="st">"@Nombre"</span>, p.Nombre);
+            cmd.Parameters.AddWithValue(<span class="st">"@Precio"</span>, p.Precio);
+            cmd.Parameters.AddWithValue(<span class="st">"@Stock"</span>,  p.Stock);
+        }
+    }
+}</code></pre></div>
+        </div>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-n">07</div>
+        <div class="step-body">
+          <h3>Capa Datos — Repository</h3>
+          <div class="code-block"><div class="cb-label">Repository/IProductoRepository.cs</div><pre><code><span class="kw">using</span> SistemaProductos.Entidades;
+<span class="kw">using</span> System.Collections.Generic;
+
+<span class="kw">namespace</span> SistemaProductos.Datos.Repository
+{
+    <span class="kw">public interface</span> <span class="cn">IProductoRepository</span>
+    {
+        <span class="cn">List</span>&lt;<span class="cn">Producto</span>&gt; GetAll();
+        <span class="cn">Producto</span>       GetById(<span class="kw">int</span> id);
+        <span class="kw">void</span>           Add(<span class="cn">Producto</span> p);
+        <span class="kw">void</span>           Update(<span class="cn">Producto</span> p);
+        <span class="kw">void</span>           Delete(<span class="kw">int</span> id);
+    }
+}</code></pre></div>
+          <div class="code-block"><div class="cb-label">Repository/ProductoRepository.cs</div><pre><code><span class="kw">using</span> SistemaProductos.Datos.DAO;
+<span class="kw">using</span> SistemaProductos.Entidades;
+<span class="kw">using</span> System.Collections.Generic;
+
+<span class="kw">namespace</span> SistemaProductos.Datos.Repository
+{
+    <span class="kw">public class</span> <span class="cn">ProductoRepository</span> : <span class="cn">IProductoRepository</span>
+    {
+        <span class="kw">private readonly</span> <span class="cn">IProductoDAO</span> _dao;
+        <span class="kw">public</span> <span class="cn">ProductoRepository</span>(<span class="cn">IProductoDAO</span> dao) { _dao = dao; }
+
+        <span class="kw">public</span> <span class="cn">List</span>&lt;<span class="cn">Producto</span>&gt; GetAll()         =&gt; _dao.ObtenerTodos();
+        <span class="kw">public</span> <span class="cn">Producto</span>       GetById(<span class="kw">int</span> id)  =&gt; _dao.ObtenerPorId(id);
+        <span class="kw">public void</span>           Add(<span class="cn">Producto</span> p)  =&gt; _dao.Insertar(p);
+        <span class="kw">public void</span>        Update(<span class="cn">Producto</span> p)  =&gt; _dao.Actualizar(p);
+        <span class="kw">public void</span>           Delete(<span class="kw">int</span> id)  =&gt; _dao.Eliminar(id);
+    }
+}</code></pre></div>
+        </div>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-n">08</div>
+        <div class="step-body">
+          <h3>Proyecto Logica — <code>ProductoService.cs</code></h3>
+          <p>Nuevo proyecto Biblioteca de clases → <code>SistemaProductos.Logica</code>. Referencias: <strong>Entidades + Datos</strong>.</p>
+          <div class="code-block"><div class="cb-label">ProductoService.cs</div><pre><code><span class="kw">using</span> SistemaProductos.Datos.DAO;
+<span class="kw">using</span> SistemaProductos.Datos.Repository;
+<span class="kw">using</span> SistemaProductos.Entidades;
+<span class="kw">using</span> System; <span class="kw">using</span> System.Collections.Generic;
+
+<span class="kw">namespace</span> SistemaProductos.Logica
+{
+    <span class="kw">public class</span> <span class="cn">ProductoService</span>
+    {
+        <span class="kw">private readonly</span> <span class="cn">IProductoRepository</span> _repo;
+
+        <span class="kw">public</span> <span class="cn">ProductoService</span>(<span class="cn">IProductoRepository</span> repo) { _repo = repo; }
+        <span class="kw">public</span> <span class="cn">ProductoService</span>()
+            : <span class="kw">this</span>(<span class="kw">new</span> <span class="cn">ProductoRepository</span>(<span class="kw">new</span> <span class="cn">ProductoDAO</span>())) { }
+
+        <span class="kw">public</span> <span class="cn">List</span>&lt;<span class="cn">Producto</span>&gt; ObtenerProductos()   =&gt; _repo.GetAll();
+        <span class="kw">public</span> <span class="cn">Producto</span>       ObtenerPorId(<span class="kw">int</span> id) =&gt; _repo.GetById(id);
+
+        <span class="kw">public void</span> GuardarProducto(<span class="cn">Producto</span> p)    { Validar(p); _repo.Add(p); }
+        <span class="kw">public void</span> ActualizarProducto(<span class="cn">Producto</span> p) {
+            <span class="kw">if</span> (p.Id &lt;= 0) <span class="kw">throw new</span> <span class="cn">ArgumentException</span>(<span class="st">"Id requerido."</span>);
+            Validar(p); _repo.Update(p);
+        }
+        <span class="kw">public void</span> EliminarProducto(<span class="kw">int</span> id) {
+            <span class="kw">if</span> (id &lt;= 0) <span class="kw">throw new</span> <span class="cn">ArgumentException</span>(<span class="st">"Id inválido."</span>);
+            _repo.Delete(id);
+        }
+
+        <span class="kw">private void</span> Validar(<span class="cn">Producto</span> p) {
+            <span class="kw">if</span> (p == <span class="kw">null</span>)
+                <span class="kw">throw new</span> <span class="cn">ArgumentNullException</span>(<span class="st">"Producto nulo."</span>);
+            <span class="kw">if</span> (string.IsNullOrWhiteSpace(p.Nombre))
+                <span class="kw">throw new</span> <span class="cn">Exception</span>(<span class="st">"El nombre es obligatorio."</span>);
+            <span class="kw">if</span> (p.Nombre.Length &gt; 100)
+                <span class="kw">throw new</span> <span class="cn">Exception</span>(<span class="st">"Nombre máximo 100 caracteres."</span>);
+            <span class="kw">if</span> (p.Precio &lt;= 0)
+                <span class="kw">throw new</span> <span class="cn">Exception</span>(<span class="st">"El precio debe ser mayor a cero."</span>);
+            <span class="kw">if</span> (p.Stock &lt; 0)
+                <span class="kw">throw new</span> <span class="cn">Exception</span>(<span class="st">"El stock no puede ser negativo."</span>);
+        }
+    }
+}</code></pre></div>
+        </div>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-n">09</div>
+        <div class="step-body">
+          <h3>Proyecto Presentacion WinForms — <code>FrmProductos.cs</code></h3>
+          <p>Nuevo proyecto → <em>Aplicación de Windows Forms (.NET Framework)</em> → <code>SistemaProductos.Presentacion</code> → .NET Framework 4.8. Referencias: <strong>Entidades + Logica</strong>. Arrastra los controles al formulario.</p>
+          <div class="controls-grid">
+            <div class="ctrl"><code>DataGridView</code><span>dgvProductos</span></div>
+            <div class="ctrl"><code>TextBox (ReadOnly)</code><span>txtId</span></div>
+            <div class="ctrl"><code>TextBox</code><span>txtNombre</span></div>
+            <div class="ctrl"><code>TextBox</code><span>txtPrecio</span></div>
+            <div class="ctrl"><code>TextBox</code><span>txtStock</span></div>
+            <div class="ctrl"><code>Button</code><span>btnGuardar</span></div>
+            <div class="ctrl"><code>Button</code><span>btnActualizar</span></div>
+            <div class="ctrl"><code>Button</code><span>btnEliminar</span></div>
+            <div class="ctrl"><code>Button</code><span>btnLimpiar</span></div>
+          </div>
+          <div class="code-block"><div class="cb-label">FrmProductos.cs</div><pre><code><span class="kw">using</span> SistemaProductos.Entidades;
+<span class="kw">using</span> SistemaProductos.Logica;
+<span class="kw">using</span> System; <span class="kw">using</span> System.Windows.Forms;
+
+<span class="kw">namespace</span> SistemaProductos.Presentacion
+{
+    <span class="kw">public partial class</span> <span class="cn">FrmProductos</span> : <span class="cn">Form</span>
+    {
+        <span class="kw">private readonly</span> <span class="cn">ProductoService</span> _svc;
+
+        <span class="kw">public</span> <span class="cn">FrmProductos</span>() {
+            InitializeComponent();
+            _svc = <span class="kw">new</span> <span class="cn">ProductoService</span>();
+            ConfigGrilla(); Cargar();
+        }
+
+        <span class="kw">private void</span> ConfigGrilla() {
+            dgvProductos.AutoGenerateColumns = <span class="kw">false</span>;
+            dgvProductos.SelectionMode = <span class="cn">DataGridViewSelectionMode</span>.FullRowSelect;
+            dgvProductos.ReadOnly = <span class="kw">true</span>;
+            dgvProductos.AllowUserToAddRows = <span class="kw">false</span>;
+            dgvProductos.Columns.Add(<span class="kw">new</span> <span class="cn">DataGridViewTextBoxColumn</span>
+                { Name=<span class="st">"Id"</span>,DataPropertyName=<span class="st">"Id"</span>,HeaderText=<span class="st">"Id"</span>,Width=50 });
+            dgvProductos.Columns.Add(<span class="kw">new</span> <span class="cn">DataGridViewTextBoxColumn</span>
+                { Name=<span class="st">"Nombre"</span>,DataPropertyName=<span class="st">"Nombre"</span>,HeaderText=<span class="st">"Nombre"</span>,Width=200 });
+            dgvProductos.Columns.Add(<span class="kw">new</span> <span class="cn">DataGridViewTextBoxColumn</span>
+                { Name=<span class="st">"Precio"</span>,DataPropertyName=<span class="st">"Precio"</span>,HeaderText=<span class="st">"Precio"</span>,Width=100 });
+            dgvProductos.Columns.Add(<span class="kw">new</span> <span class="cn">DataGridViewTextBoxColumn</span>
+                { Name=<span class="st">"Stock"</span>,DataPropertyName=<span class="st">"Stock"</span>,HeaderText=<span class="st">"Stock"</span>,Width=80 });
+        }
+
+        <span class="kw">private void</span> Cargar() {
+            <span class="kw">try</span> { dgvProductos.DataSource = _svc.ObtenerProductos(); }
+            <span class="kw">catch</span> (<span class="cn">Exception</span> ex) {
+                <span class="cn">MessageBox</span>.Show(ex.Message, <span class="st">"Error"</span>,
+                    <span class="cn">MessageBoxButtons</span>.OK, <span class="cn">MessageBoxIcon</span>.Error); }
+        }
+
+        <span class="kw">private void</span> btnGuardar_Click(<span class="kw">object</span> s, <span class="cn">EventArgs</span> e) {
+            <span class="kw">try</span> { _svc.GuardarProducto(LeerForm()); Limpiar(); Cargar(); }
+            <span class="kw">catch</span> (<span class="cn">Exception</span> ex) { <span class="cn">MessageBox</span>.Show(ex.Message); }
+        }
+
+        <span class="kw">private void</span> btnActualizar_Click(<span class="kw">object</span> s, <span class="cn">EventArgs</span> e) {
+            <span class="kw">try</span> {
+                <span class="kw">if</span> (string.IsNullOrEmpty(txtId.Text)) {
+                    <span class="cn">MessageBox</span>.Show(<span class="st">"Selecciona un producto."</span>); <span class="kw">return</span>; }
+                <span class="kw">var</span> p = LeerForm(); p.Id = Convert.ToInt32(txtId.Text);
+                _svc.ActualizarProducto(p); Limpiar(); Cargar();
+            } <span class="kw">catch</span> (<span class="cn">Exception</span> ex) { <span class="cn">MessageBox</span>.Show(ex.Message); }
+        }
+
+        <span class="kw">private void</span> btnEliminar_Click(<span class="kw">object</span> s, <span class="cn">EventArgs</span> e) {
+            <span class="kw">if</span> (string.IsNullOrEmpty(txtId.Text)) { <span class="cn">MessageBox</span>.Show(<span class="st">"Selecciona un producto."</span>); <span class="kw">return</span>; }
+            <span class="kw">if</span> (<span class="cn">MessageBox</span>.Show(<span class="st">"¿Eliminar?"</span>, <span class="st">"Confirmar"</span>,
+                <span class="cn">MessageBoxButtons</span>.YesNo) == <span class="cn">DialogResult</span>.Yes) {
+                <span class="kw">try</span> { _svc.EliminarProducto(Convert.ToInt32(txtId.Text)); Limpiar(); Cargar(); }
+                <span class="kw">catch</span> (<span class="cn">Exception</span> ex) { <span class="cn">MessageBox</span>.Show(ex.Message); }
+            }
+        }
+
+        <span class="kw">private void</span> dgvProductos_CellClick(<span class="kw">object</span> s, <span class="cn">DataGridViewCellEventArgs</span> e) {
+            <span class="kw">if</span> (e.RowIndex &lt; 0) <span class="kw">return</span>;
+            <span class="kw">var</span> f = dgvProductos.Rows[e.RowIndex];
+            txtId.Text     = f.Cells[<span class="st">"Id"</span>].Value?.ToString();
+            txtNombre.Text = f.Cells[<span class="st">"Nombre"</span>].Value?.ToString();
+            txtPrecio.Text = f.Cells[<span class="st">"Precio"</span>].Value?.ToString();
+            txtStock.Text  = f.Cells[<span class="st">"Stock"</span>].Value?.ToString();
+        }
+
+        <span class="kw">private void</span> btnLimpiar_Click(<span class="kw">object</span> s, <span class="cn">EventArgs</span> e) =&gt; Limpiar();
+
+        <span class="kw">private void</span> Limpiar() {
+            txtId.Clear(); txtNombre.Clear(); txtPrecio.Clear(); txtStock.Clear();
+            txtNombre.Focus();
+        }
+
+        <span class="kw">private</span> <span class="cn">Producto</span> LeerForm() {
+            <span class="kw">if</span> (!decimal.TryParse(txtPrecio.Text, <span class="kw">out decimal</span> pr))
+                <span class="kw">throw new</span> <span class="cn">Exception</span>(<span class="st">"Precio inválido."</span>);
+            <span class="kw">if</span> (!<span class="kw">int</span>.TryParse(txtStock.Text, <span class="kw">out int</span> st))
+                <span class="kw">throw new</span> <span class="cn">Exception</span>(<span class="st">"Stock inválido."</span>);
+            <span class="kw">return new</span> <span class="cn">Producto</span> { Nombre=txtNombre.Text.Trim(), Precio=pr, Stock=st };
+        }
+    }
+}</code></pre></div>
+        </div>
+      </div>
+
+    </div><!-- /steps -->
+
+    <div class="repo-card">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" class="repo-card-icon"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+      <div>
+        <div class="repo-card-title">Solución completa disponible en GitHub</div>
+        <div class="repo-card-url">github.com/john-patino/demo-empleados-dao</div>
+      </div>
+      <a href="https://github.com/john-patino/demo-empleados-dao" target="_blank" class="btn btn--cyan">Ver en GitHub →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 05 CÓDIGO WPF ══════════════════════════════════════════════ -->
+<section id="wpf" class="section">
+  <div class="container">
+    <div class="sec-label">05 — GUI-WPF</div>
+    <h2 class="sec-title">Capa de Presentación WPF</h2>
+    <p class="sec-lead">WPF usa XAML para definir la interfaz y un code-behind mínimo. Reutiliza las mismas capas Logica y Datos.</p>
+
+    <div class="wpf-diff-box">
+      <div class="diff-col">
+        <div class="diff-label diff-wf">Windows Forms</div>
+        <ul>
+          <li>Diseñador visual de arrastrar y soltar</li>
+          <li>Controles: TextBox, Button, DataGridView</li>
+          <li>Eventos directo en el code-behind (.cs)</li>
+          <li>Más simple para aprender</li>
+        </ul>
+      </div>
+      <div class="diff-vs">VS</div>
+      <div class="diff-col">
+        <div class="diff-label diff-wpf">WPF</div>
+        <ul>
+          <li>Interfaz definida en XAML (XML declarativo)</li>
+          <li>Controles: TextBox, Button, DataGrid</li>
+          <li>Soporta binding, estilos, animaciones</li>
+          <li>Más potente para UI complejas</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="code-tabs" id="wpfTabs">
+      <div class="ctab-bar">
+        <button class="ctab active" data-t="app-config-wpf">App.config</button>
+        <button class="ctab" data-t="app-xaml">App.xaml</button>
+        <button class="ctab" data-t="main-xaml">MainWindow.xaml</button>
+        <button class="ctab" data-t="main-cs">MainWindow.xaml.cs</button>
+      </div>
+      <div class="ctab-content active" id="app-config-wpf">
+        <div class="code-block no-mt"><div class="cb-label">GUI-WPF/App.config — del repositorio real</div><pre><code><span class="cm">&lt;?xml version="1.0" encoding="utf-8" ?&gt;</span>
+&lt;<span class="cn">configuration</span>&gt;
+    &lt;<span class="cn">startup</span>&gt;
+        &lt;<span class="cn">supportedRuntime</span> version=<span class="st">"v4.0"</span>
+            sku=<span class="st">".NETFramework,Version=v4.8"</span> /&gt;
+    &lt;/<span class="cn">startup</span>&gt;
+    &lt;<span class="cn">connectionStrings</span>&gt;
+        &lt;<span class="cn">add</span> name=<span class="st">"TiendaDB"</span>
+             connectionString=<span class="st">"Server=localhost;Database=TiendaDB;Trusted_Connection=True;"</span>
+             providerName=<span class="st">"System.Data.SqlClient"</span>/&gt;
+    &lt;/<span class="cn">connectionStrings</span>&gt;
+&lt;/<span class="cn">configuration</span>&gt;</code></pre></div>
+      </div>
+      <div class="ctab-content" id="app-xaml">
+        <div class="code-block no-mt"><div class="cb-label">GUI-WPF/App.xaml — del repositorio real</div><pre><code>&lt;<span class="cn">Application</span> x:Class=<span class="st">"GUI_WPF.App"</span>
+             xmlns=<span class="st">"http://schemas.microsoft.com/winfx/2006/xaml/presentation"</span>
+             xmlns:x=<span class="st">"http://schemas.microsoft.com/winfx/2006/xaml"</span>
+             xmlns:local=<span class="st">"clr-namespace:GUI_WPF"</span>
+             StartupUri=<span class="st">"MainWindow.xaml"</span>&gt;
+    &lt;<span class="cn">Application.Resources</span>&gt;
+    &lt;/<span class="cn">Application.Resources</span>&gt;
+&lt;/<span class="cn">Application</span>&gt;</code></pre></div>
+      </div>
+      <div class="ctab-content" id="main-xaml">
+        <div class="code-block no-mt"><div class="cb-label">GUI-WPF/MainWindow.xaml — interfaz CRUD completa</div><pre><code>&lt;<span class="cn">Window</span> x:Class=<span class="st">"GUI_WPF.MainWindow"</span>
+        xmlns=<span class="st">"http://schemas.microsoft.com/winfx/2006/xaml/presentation"</span>
+        xmlns:x=<span class="st">"http://schemas.microsoft.com/winfx/2006/xaml"</span>
+        Title=<span class="st">"Sistema de Productos"</span> Height=<span class="st">"520"</span> Width=<span class="st">"820"</span>&gt;
+    &lt;<span class="cn">Grid</span> Margin=<span class="st">"12"</span>&gt;
+        &lt;<span class="cn">Grid.RowDefinitions</span>&gt;
+            &lt;<span class="cn">RowDefinition</span> Height=<span class="st">"*"</span>/&gt;
+            &lt;<span class="cn">RowDefinition</span> Height=<span class="st">"Auto"</span>/&gt;
+        &lt;/<span class="cn">Grid.RowDefinitions</span>&gt;
+
+        <span class="cm">&lt;!-- DataGrid --&gt;</span>
+        &lt;<span class="cn">DataGrid</span> x:Name=<span class="st">"dgProductos"</span> Grid.Row=<span class="st">"0"</span>
+                  AutoGenerateColumns=<span class="st">"False"</span>
+                  SelectionMode=<span class="st">"Single"</span> SelectionUnit=<span class="st">"FullRow"</span>
+                  IsReadOnly=<span class="st">"True"</span> CanUserAddRows=<span class="st">"False"</span>
+                  SelectionChanged=<span class="st">"DgProductos_SelectionChanged"</span>&gt;
+            &lt;<span class="cn">DataGrid.Columns</span>&gt;
+                &lt;<span class="cn">DataGridTextColumn</span> Header=<span class="st">"Id"</span>     Binding=<span class="st">"{Binding Id}"</span>     Width=<span class="st">"50"</span>/&gt;
+                &lt;<span class="cn">DataGridTextColumn</span> Header=<span class="st">"Nombre"</span> Binding=<span class="st">"{Binding Nombre}"</span> Width=<span class="st">"*"</span>/&gt;
+                &lt;<span class="cn">DataGridTextColumn</span> Header=<span class="st">"Precio"</span> Binding=<span class="st">"{Binding Precio}"</span> Width=<span class="st">"100"</span>/&gt;
+                &lt;<span class="cn">DataGridTextColumn</span> Header=<span class="st">"Stock"</span>  Binding=<span class="st">"{Binding Stock}"</span>  Width=<span class="st">"80"</span>/&gt;
+            &lt;/<span class="cn">DataGrid.Columns</span>&gt;
+        &lt;/<span class="cn">DataGrid</span>&gt;
+
+        <span class="cm">&lt;!-- Formulario inferior --&gt;</span>
+        &lt;<span class="cn">StackPanel</span> Grid.Row=<span class="st">"1"</span> Margin=<span class="st">"0,10,0,0"</span>&gt;
+            &lt;<span class="cn">WrapPanel</span> Margin=<span class="st">"0,0,0,8"</span>&gt;
+                &lt;<span class="cn">Label</span> Content=<span class="st">"Id:"</span> Width=<span class="st">"50"</span>/&gt;
+                &lt;<span class="cn">TextBox</span> x:Name=<span class="st">"txtId"</span>     Width=<span class="st">"60"</span>  IsReadOnly=<span class="st">"True"</span> Margin=<span class="st">"0,0,12,0"</span>/&gt;
+                &lt;<span class="cn">Label</span> Content=<span class="st">"Nombre:"</span>/&gt;
+                &lt;<span class="cn">TextBox</span> x:Name=<span class="st">"txtNombre"</span> Width=<span class="st">"180"</span> Margin=<span class="st">"0,0,12,0"</span>/&gt;
+                &lt;<span class="cn">Label</span> Content=<span class="st">"Precio:"</span>/&gt;
+                &lt;<span class="cn">TextBox</span> x:Name=<span class="st">"txtPrecio"</span> Width=<span class="st">"90"</span>  Margin=<span class="st">"0,0,12,0"</span>/&gt;
+                &lt;<span class="cn">Label</span> Content=<span class="st">"Stock:"</span>/&gt;
+                &lt;<span class="cn">TextBox</span> x:Name=<span class="st">"txtStock"</span>  Width=<span class="st">"70"</span>/&gt;
+            &lt;/<span class="cn">WrapPanel</span>&gt;
+            &lt;<span class="cn">WrapPanel</span>&gt;
+                &lt;<span class="cn">Button</span> x:Name=<span class="st">"btnGuardar"</span>    Content=<span class="st">"💾 Guardar"</span>
+                        Width=<span class="st">"110"</span> Margin=<span class="st">"0,0,8,0"</span>
+                        Click=<span class="st">"BtnGuardar_Click"</span>/&gt;
+                &lt;<span class="cn">Button</span> x:Name=<span class="st">"btnActualizar"</span>  Content=<span class="st">"✏️ Actualizar"</span>
+                        Width=<span class="st">"110"</span> Margin=<span class="st">"0,0,8,0"</span>
+                        Click=<span class="st">"BtnActualizar_Click"</span>/&gt;
+                &lt;<span class="cn">Button</span> x:Name=<span class="st">"btnEliminar"</span>    Content=<span class="st">"🗑 Eliminar"</span>
+                        Width=<span class="st">"110"</span> Margin=<span class="st">"0,0,8,0"</span>
+                        Click=<span class="st">"BtnEliminar_Click"</span>/&gt;
+                &lt;<span class="cn">Button</span> x:Name=<span class="st">"btnLimpiar"</span>     Content=<span class="st">"🔄 Limpiar"</span>
+                        Width=<span class="st">"110"</span>
+                        Click=<span class="st">"BtnLimpiar_Click"</span>/&gt;
+            &lt;/<span class="cn">WrapPanel</span>&gt;
+        &lt;/<span class="cn">StackPanel</span>&gt;
+    &lt;/<span class="cn">Grid</span>&gt;
+&lt;/<span class="cn">Window</span>&gt;</code></pre></div>
+      </div>
+      <div class="ctab-content" id="main-cs">
+        <div class="code-block no-mt"><div class="cb-label">GUI-WPF/MainWindow.xaml.cs — code-behind completo</div><pre><code><span class="kw">using</span> SistemaProductos.Entidades;
+<span class="kw">using</span> SistemaProductos.Logica;
+<span class="kw">using</span> System; <span class="kw">using</span> System.Windows;
+<span class="kw">using</span> System.Windows.Controls;
+
+<span class="kw">namespace</span> GUI_WPF
+{
+    <span class="kw">public partial class</span> <span class="cn">MainWindow</span> : <span class="cn">Window</span>
+    {
+        <span class="kw">private readonly</span> <span class="cn">ProductoService</span> _svc;
+
+        <span class="kw">public</span> <span class="cn">MainWindow</span>() {
+            InitializeComponent();
+            _svc = <span class="kw">new</span> <span class="cn">ProductoService</span>();
+            Cargar();
+        }
+
+        <span class="kw">private void</span> Cargar() {
+            <span class="kw">try</span> { dgProductos.ItemsSource = _svc.ObtenerProductos(); }
+            <span class="kw">catch</span> (<span class="cn">Exception</span> ex) {
+                <span class="cn">MessageBox</span>.Show(ex.Message, <span class="st">"Error"</span>,
+                    <span class="cn">MessageBoxButton</span>.OK, <span class="cn">MessageBoxImage</span>.Error);
+            }
+        }
+
+        <span class="kw">private void</span> DgProductos_SelectionChanged(<span class="kw">object</span> s, <span class="cn">SelectionChangedEventArgs</span> e) {
+            <span class="kw">if</span> (dgProductos.SelectedItem <span class="kw">is</span> <span class="cn">Producto</span> p) {
+                txtId.Text     = p.Id.ToString();
+                txtNombre.Text = p.Nombre;
+                txtPrecio.Text = p.Precio.ToString();
+                txtStock.Text  = p.Stock.ToString();
+            }
+        }
+
+        <span class="kw">private void</span> BtnGuardar_Click(<span class="kw">object</span> s, <span class="cn">RoutedEventArgs</span> e) {
+            <span class="kw">try</span> { _svc.GuardarProducto(LeerForm()); Limpiar(); Cargar(); }
+            <span class="kw">catch</span> (<span class="cn">Exception</span> ex) { <span class="cn">MessageBox</span>.Show(ex.Message); }
+        }
+
+        <span class="kw">private void</span> BtnActualizar_Click(<span class="kw">object</span> s, <span class="cn">RoutedEventArgs</span> e) {
+            <span class="kw">try</span> {
+                <span class="kw">if</span> (string.IsNullOrEmpty(txtId.Text)) {
+                    <span class="cn">MessageBox</span>.Show(<span class="st">"Selecciona un producto."</span>); <span class="kw">return</span>; }
+                <span class="kw">var</span> p = LeerForm(); p.Id = Convert.ToInt32(txtId.Text);
+                _svc.ActualizarProducto(p); Limpiar(); Cargar();
+            } <span class="kw">catch</span> (<span class="cn">Exception</span> ex) { <span class="cn">MessageBox</span>.Show(ex.Message); }
+        }
+
+        <span class="kw">private void</span> BtnEliminar_Click(<span class="kw">object</span> s, <span class="cn">RoutedEventArgs</span> e) {
+            <span class="kw">if</span> (string.IsNullOrEmpty(txtId.Text)) {
+                <span class="cn">MessageBox</span>.Show(<span class="st">"Selecciona un producto."</span>); <span class="kw">return</span>; }
+            <span class="kw">if</span> (<span class="cn">MessageBox</span>.Show(<span class="st">"¿Eliminar este producto?"</span>, <span class="st">"Confirmar"</span>,
+                <span class="cn">MessageBoxButton</span>.YesNo) == <span class="cn">MessageBoxResult</span>.Yes) {
+                <span class="kw">try</span> {
+                    _svc.EliminarProducto(Convert.ToInt32(txtId.Text));
+                    Limpiar(); Cargar();
+                } <span class="kw">catch</span> (<span class="cn">Exception</span> ex) { <span class="cn">MessageBox</span>.Show(ex.Message); }
+            }
+        }
+
+        <span class="kw">private void</span> BtnLimpiar_Click(<span class="kw">object</span> s, <span class="cn">RoutedEventArgs</span> e) =&gt; Limpiar();
+
+        <span class="kw">private void</span> Limpiar() {
+            txtId.Clear(); txtNombre.Clear();
+            txtPrecio.Clear(); txtStock.Clear();
+            txtNombre.Focus();
+        }
+
+        <span class="kw">private</span> <span class="cn">Producto</span> LeerForm() {
+            <span class="kw">if</span> (!decimal.TryParse(txtPrecio.Text, <span class="kw">out decimal</span> pr))
+                <span class="kw">throw new</span> <span class="cn">Exception</span>(<span class="st">"Precio inválido."</span>);
+            <span class="kw">if</span> (!<span class="kw">int</span>.TryParse(txtStock.Text, <span class="kw">out int</span> st))
+                <span class="kw">throw new</span> <span class="cn">Exception</span>(<span class="st">"Stock inválido."</span>);
+            <span class="kw">return new</span> <span class="cn">Producto</span> { Nombre=txtNombre.Text.Trim(), Precio=pr, Stock=st };
+        }
+    }
+}</code></pre></div>
+      </div>
+    </div>
+
+    <div class="tip" style="margin-top:1.5rem">
+      📌 En el proyecto GUI-WPF agrega referencias a <strong>SistemaProductos.Entidades</strong> y <strong>SistemaProductos.Logica</strong>. Establece GUI-WPF como proyecto de inicio (clic derecho → Establecer como proyecto de inicio).
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 06 APP.CONFIG ═════════════════════════════════════════════ -->
+<section id="appconfig" class="section section--dark">
+  <div class="container">
+    <div class="sec-label">06 — Configuración</div>
+    <h2 class="sec-title">App.config explicado</h2>
+    <p class="sec-lead">El archivo de configuración es el lugar correcto para la cadena de conexión. Nunca la escribas directamente en el código.</p>
+
+    <div class="config-explain">
+      <div class="ce-block">
+        <div class="ce-label">❌ Mal — cadena hardcodeada en el código</div>
+        <pre class="ce-code bad"><code><span class="cm">// ❌ No hagas esto</span>
+<span class="kw">private readonly string</span> cadena =
+    <span class="st">"Server=localhost;Database=TiendaDB;Trusted_Connection=True;"</span>;
+<span class="cm">// Si cambias el servidor debes recompilar</span></code></pre>
+      </div>
+      <div class="ce-block">
+        <div class="ce-label">✅ Bien — leída desde App.config</div>
+        <pre class="ce-code good"><code><span class="cm">// ✅ Correcto</span>
+_cadena = <span class="cn">ConfigurationManager</span>
+            .ConnectionStrings[<span class="st">"TiendaDB"</span>]
+            .ConnectionString;
+<span class="cm">// Cambias el servidor editando App.config sin recompilar</span></code></pre>
+      </div>
+    </div>
+
+    <h3 class="sub-title" style="margin-top:2.5rem">Anatomía del App.config</h3>
+    <div class="code-block"><div class="cb-label">App.config — estructura completa con anotaciones</div><pre><code><span class="cm">&lt;?xml version="1.0" encoding="utf-8" ?&gt;</span>
+&lt;<span class="cn">configuration</span>&gt;
+
+  <span class="cm">&lt;!-- Versión de .NET Framework soportada --&gt;</span>
+  &lt;<span class="cn">startup</span>&gt;
+    &lt;<span class="cn">supportedRuntime</span> version=<span class="st">"v4.0"</span>
+        sku=<span class="st">".NETFramework,Version=v4.8"</span>/&gt;
+  &lt;/<span class="cn">startup</span>&gt;
+
+  <span class="cm">&lt;!-- Cadenas de conexión — puedes tener varias --&gt;</span>
+  &lt;<span class="cn">connectionStrings</span>&gt;
+
+    &lt;<span class="cn">add</span>
+      name=<span class="st">"TiendaDB"</span>                   <span class="cm">&lt;!-- nombre que usas en C# --&gt;</span>
+      connectionString=<span class="st">"Server=localhost; &lt;!-- nombre del servidor --&gt;
+                         Database=TiendaDB; &lt;!-- nombre de la BD --&gt;
+                         Trusted_Connection=True; &lt;!-- autenticación Windows --&gt;
+                         TrustServerCertificate=True"</span> <span class="cm">&lt;!-- opcional en SQL 2022+ --&gt;</span>
+      providerName=<span class="st">"System.Data.SqlClient"</span>/&gt; <span class="cm">&lt;!-- proveedor ADO.NET --&gt;</span>
+
+  &lt;/<span class="cn">connectionStrings</span>&gt;
+
+&lt;/<span class="cn">configuration</span>&gt;</code></pre></div>
+
+    <div class="config-grid">
+      <div class="config-item">
+        <div class="ci-key">Server=localhost</div>
+        <div class="ci-val">Nombre del servidor SQL Server. Puede ser <code>.\SQLEXPRESS</code>, <code>MIPC\SQLSERVER</code> o una IP.</div>
+      </div>
+      <div class="config-item">
+        <div class="ci-key">Database=TiendaDB</div>
+        <div class="ci-val">Nombre exacto de la base de datos que creaste con el script SQL.</div>
+      </div>
+      <div class="config-item">
+        <div class="ci-key">Trusted_Connection=True</div>
+        <div class="ci-val">Usa autenticación Windows (tu usuario de Windows). Alternativa: <code>User Id=sa;Password=1234</code></div>
+      </div>
+      <div class="config-item">
+        <div class="ci-key">¿Dónde va el App.config?</div>
+        <div class="ci-val">En el <strong>proyecto de inicio</strong> (GUI-WPF o Presentacion). Es el que se ejecuta, así que es el que lee la configuración.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 07 ERRORES FRECUENTES ══════════════════════════════════════ -->
+<section id="errores" class="section">
+  <div class="container">
+    <div class="sec-label">07 — Solución de Problemas</div>
+    <h2 class="sec-title">Errores Frecuentes</h2>
+    <div class="errors">
+      <div class="err reveal"><div class="err-badge">NullReferenceException al iniciar</div><div class="err-body"><p class="err-cause">Referencias entre proyectos no configuradas.</p><p class="err-fix">→ Verifica la tabla de referencias: Datos→Entidades, Logica→Entidades+Datos, GUI-WPF→Entidades+Logica.</p></div></div>
+      <div class="err reveal"><div class="err-badge">Cannot open database TiendaDB</div><div class="err-body"><p class="err-cause">El servidor o la BD no existen, o el nombre en App.config es incorrecto.</p><p class="err-fix">→ Verifica con SSMS que TiendaDB existe. Prueba <code>Server=.\SQLEXPRESS</code> si usas la edición Express.</p></div></div>
+      <div class="err reveal"><div class="err-badge">ConfigurationManager retorna null</div><div class="err-body"><p class="err-cause">App.config no está en el proyecto de inicio, o falta la referencia System.Configuration.</p><p class="err-fix">→ Copia App.config al proyecto GUI-WPF. Agrega referencia a System.Configuration en el proyecto Datos.</p></div></div>
+      <div class="err reveal"><div class="err-badge">DataGrid / DataGridView sin datos</div><div class="err-body"><p class="err-cause">AutoGenerateColumns=True con columnas manuales, o DataSource asignado antes de ConfigurarGrilla.</p><p class="err-fix">→ Llama ConfigGrilla() en el constructor antes de Cargar(). En WPF el Binding se define en XAML directamente.</p></div></div>
+      <div class="err reveal"><div class="err-badge">SQL Injection (vulnerabilidad)</div><div class="err-body"><p class="err-cause">Concatenar variables directamente en la cadena SQL.</p><p class="err-fix">→ Siempre usa <code>cmd.Parameters.AddWithValue("@Nombre", valor)</code>. Nunca concatenes strings con datos del usuario.</p></div></div>
+      <div class="err reveal"><div class="err-badge">TrustServerCertificate requerido</div><div class="err-body"><p class="err-cause">SQL Server 2022 con conexión sin certificado SSL genera error de conexión.</p><p class="err-fix">→ Agrega <code>TrustServerCertificate=True</code> al connectionString en App.config.</p></div></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ═══ FOOTER ══════════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="img/logosistemas2024.png" alt="Logo UPC" class="footer-logo"
+             onerror="this.outerHTML='<svg width=\'44\' height=\'44\' viewBox=\'0 0 44 44\' xmlns=\'http://www.w3.org/2000/svg\'><rect width=\'44\' height=\'44\' rx=\'9\' fill=\'#1F4E79\'/><text x=\'22\' y=\'31\' font-family=\'Syne,sans-serif\' font-weight=\'800\' font-size=\'16\' fill=\'#5b8dee\' text-anchor=\'middle\'>UPC</text></svg>'"/>
+        <div>
+          <div class="footer-name">Programación de Computadores III</div>
+          <div class="footer-uni">Universidad Popular del Cesar</div>
+          <div class="footer-tech">ADO.NET · DAO · Repository · 3 Capas · WPF</div>
+        </div>
+      </div>
+      <div class="footer-author-block">
+        <div class="footer-by">by</div>
+        <div class="footer-author">Ing. John Jairo Patiño Vanegas</div>
+        <a href="https://github.com/john-patino/SistemaProductos" target="_blank" class="footer-repo">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          github.com/john-patino/SistemaProductos
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">C# · .NET Framework 4.8 · SQL Server · Windows Forms · WPF · Código Limpio</div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop">↑</button>
+<script src="app.js"></script>
+</body>
+</html>
